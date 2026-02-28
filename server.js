@@ -22,7 +22,6 @@ app.post('/biblioteca', (req, res) => {
 
 app.get('/listarLivros', (req, res) => {
     const lista = biblioteca.listarLivros();
-
     if(lista){
         res.status(200).json(lista);
     }else{
@@ -30,13 +29,24 @@ app.get('/listarLivros', (req, res) => {
     }
 })
 
-app.get('/buscarIsbn', (req, res) => {
-    const resultado = biblioteca.buscarPorIsbn();
-
+app.get('/buscarIsbn/:isbn', (req, res) => {
+    const {isbn} = req.params;
+    const resultado = biblioteca.buscarPorIsbn(isbn);
     if(resultado){
         res.status(200).json(resultado);
     }else{
         res.status(400).json({erro: "Livro não achado"});
+    }
+})
+
+app.delete('/apagar/:isbn', (req, res) => {
+    const {isbn} = req.params;
+    const resultado = biblioteca.removerIsbn(isbn);
+    console.log(resultado)
+    if(resultado){
+        res.status(200).json({mensagem: "Livro Apagado com sucesso!!"});
+    }else{
+        res.status(40).json({erro: "Livro não achado"});
     }
 })
 

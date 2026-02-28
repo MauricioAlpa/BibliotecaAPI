@@ -24,7 +24,7 @@ export class Biblioteca {
     }
 
     buscarPorIsbn(isbn){
-        let resultado = this.#livros.find((livro) => livro.isbn === isbn);
+        let resultado = this.#livros.find((livro) => livro.getIsbn() === isbn);
         if(resultado){
             return resultado;
         }
@@ -33,12 +33,11 @@ export class Biblioteca {
 
     removerIsbn(isbn){
         let arrLenght = this.#livros.length;
-        this.#livros = this.#livros.filter((l) => l.isbn !== isbn);
+        this.#livros = this.#livros.filter((l) => l.getIsbn() !== isbn);
         
         if(this.#livros.length < arrLenght){
             return true;
-        } else {
-            return false;
         }
+        return false;
     }
 }
