@@ -1,0 +1,35 @@
+import { Livro } from "./livro.js";
+import { Biblioteca } from "./biblioteca.js";
+import express from "express";
+
+const app = express();
+app.use(express.json());
+const port = 3000;
+const biblioteca = new Biblioteca();
+
+app.post('/biblioteca', (req, res) => {
+    const {titulo, autor, isbn, anoPublicacao, disponivel} = req.body;
+    const novoLivro = new Livro(titulo, autor, isbn, anoPublicacao, disponivel);
+    const resultado = biblioteca.adicionarLivro(novoLivro);
+    if(resultado){
+        res.status(201).json({
+            mensagem: "Livro adicionado com sucesso!",
+        });
+    } else {
+        res.status(400).json({erro: "Livro não adicionado(Livro deve ter publicação menor que o ano atual e isbn com 13 caracteres"});
+    }
+})
+
+app.get('/listarLivros', (req, res) => {
+    const lista = biblioteca.listarLivros();
+
+    if(lista){
+        res.status(200).json(lista);
+    }else{
+        res.status(400).json({erro: "Lista vazia"});
+    }
+})
+
+app.listen(port, () =>{
+    console.log(`Servidor rodando em http://localhost:${port}`)
+})
