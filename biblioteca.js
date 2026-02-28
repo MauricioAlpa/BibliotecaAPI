@@ -20,12 +20,15 @@ export class Biblioteca {
         if(this.#livros.length === 0){
             return false
         }
-        return this.#livros;
+        return this.#livros.map(livro => livro.toJSON()); //Metodo para pegar os atributos privados da classe livro e transformalos em JSON 
     }
 
     buscarPorIsbn(isbn){
         let resultado = this.#livros.find((livro) => livro.isbn === isbn);
-        return resultado;
+        if(resultado){
+            return resultado;
+        }
+        return false
     }
 
     removerIsbn(isbn){

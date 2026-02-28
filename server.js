@@ -30,6 +30,17 @@ app.get('/listarLivros', (req, res) => {
     }
 })
 
+app.get('/buscarIsbn', (req, res) => {
+    const resultado = biblioteca.buscarPorIsbn();
+
+    if(resultado){
+        res.status(200).json(resultado);
+    }else{
+        res.status(400).json({erro: "Livro não achado"});
+    }
+})
+
+
 app.listen(port, () =>{
     console.log(`Servidor rodando em http://localhost:${port}`)
 })

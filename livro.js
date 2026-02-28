@@ -20,4 +20,15 @@ export class Livro {
     getIsbn(){
         return this.#isbn;
     }
+
+    toJSON() {
+        return {
+            titulo: this.#titulo,
+            autor: this.#autor,
+            isbn: this.#isbn,
+            anoPublicacao: this.#anoPublicacao,
+            disponivel: this.#disponivel
+        };
+    }
+
 }
