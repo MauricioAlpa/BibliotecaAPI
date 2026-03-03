@@ -40,4 +40,37 @@ export class Biblioteca {
         }
         return false;
     }
+
+    atualiza(titulo, autor, isbn, anoPublicacao, disponivel){
+        let alterou = false;
+
+        
+        const livro = this.#livros.find((l) => {
+        
+            const matchTitulo = titulo !== undefined && l.getTitulo() === titulo;
+            const matchAutor = autor !== undefined && l.getAutor() === autor;
+
+            // Retorna verdadeiro se corresponder pelo título OU pelo autor.
+            return matchTitulo || matchAutor;
+        });
+
+        if(!livro){
+            return false; 
+        }
+
+        if(isbn !== undefined){
+            livro.setIsbn(isbn);
+            alterou = true;
+        }
+        if(anoPublicacao !== undefined){
+            livro.setAnoPublicacao(anoPublicacao);
+            alterou = true;
+        }
+        if(disponivel !== undefined){
+            livro.setDisponivel(disponivel);
+            alterou = true;
+        }
+
+        return alterou;
+    }
 }

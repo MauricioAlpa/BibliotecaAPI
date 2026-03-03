@@ -21,6 +21,27 @@ export class Livro {
         return this.#isbn;
     }
 
+    getTitulo(){
+        return this.#titulo;
+    }
+
+    getAutor(){
+        return this.#autor;
+    }
+
+    setIsbn(isbn){
+        this.#isbn = isbn;
+    }
+
+    setAnoPublicacao(ano){
+        this.#anoPublicacao = ano;
+    }
+
+    setDisponivel(disponivel){
+        this.#disponivel = disponivel;
+    }
+
+
     toJSON() {
         return {
             titulo: this.#titulo,

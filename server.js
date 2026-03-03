@@ -51,6 +51,21 @@ app.delete('/apagar/:isbn', (req, res) => {
 })
 
 
+app.patch('/atualizar', (req, res) => {
+    const { titulo, autor, isbn, anoPublicacao, disponivel } = req.body;
+    
+    if(!titulo && !autor){
+        return res.status(400).json({ erro: 'Informe pelo menos titulo ou autor para localizar o livro' });
+    }
+
+    const resultado = biblioteca.atualiza(titulo, autor, isbn, anoPublicacao, disponivel);
+    if(resultado){
+        return res.status(200).json({ mensagem: 'Livro atualizado com sucesso' });
+    }
+    return res.status(404).json({ erro: 'Livro não encontrado ou nada para atualizar' });
+});
+
+
 app.listen(port, () =>{
     console.log(`Servidor rodando em http://localhost:${port}`)
 })
